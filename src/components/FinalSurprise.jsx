@@ -45,7 +45,7 @@ export default function FinalSurprise({ onReplay }) {
       ref={ref}
       id="finale"
       aria-labelledby="finale-title"
-      className="relative flex min-h-[100svh] flex-col items-center overflow-hidden bg-[#2f2624] px-6 py-28 text-ivory md:py-36"
+      className="relative flex min-h-[100svh] flex-col items-center overflow-clip bg-[#2f2624] px-6 py-28 text-ivory md:py-36"
     >
       <div
         className="pointer-events-none absolute inset-0"

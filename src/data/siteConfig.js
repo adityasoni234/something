@@ -27,7 +27,7 @@ const photo = (id, w = 1000, h = 1250) => `https://picsum.photos/id/${id}/${w}/$
 export const siteConfig = {
   /* ---------------------------------------------------------------- PEOPLE */
   recipient: {
-    name: '[RECIPIENT_NAME]', // e.g. "Ananya"
+    name: 'Nidhi', // [RECIPIENT_NAME]
     nickname: '[NICKNAME]', // used in a few handwritten notes, e.g. "Annie"
   },
   from: '[YOUR_NAMES]', // who is this from? e.g. "Aditya, Riya & the whole team"

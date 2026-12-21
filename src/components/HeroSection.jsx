@@ -18,7 +18,7 @@ export default function HeroSection() {
   const words = [first, ...rest]
 
   return (
-    <section ref={ref} id="top" className="relative overflow-hidden bg-ivory" aria-labelledby="hero-title">
+    <section ref={ref} id="top" className="relative overflow-clip bg-ivory" aria-labelledby="hero-title">
       {/* masthead */}
       <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 pt-6 text-[0.62rem] uppercase tracking-[0.32em] text-espresso/60 md:px-10 md:pt-8">
         <span>{site.edition}</span>

@@ -88,7 +88,7 @@ export default function MemoryBox() {
             {open && (
               <motion.div
                 className="glow-pulse pointer-events-none absolute bottom-[45%] left-1/2 h-[26rem] w-[26rem] rounded-full"
-                style={{ background: 'radial-gradient(circle, rgba(255,226,170,.85) 0%, rgba(255,214,160,.35) 35%, transparent 68%)' }}
+                style={{ background: 'radial-gradient(circle, rgba(255,214,140,1) 0%, rgba(255,200,130,.55) 30%, rgba(255,214,160,.18) 52%, transparent 68%)' }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}

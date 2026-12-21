@@ -28,7 +28,7 @@ export default function ChapterSection({
   headerClassName = '',
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`relative overflow-hidden py-24 md:py-36 ${TONES[tone] ?? ''} ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`relative overflow-clip py-24 md:py-36 ${TONES[tone] ?? ''} ${className}`}>
       {backdrop}
       <div className="relative mx-auto max-w-7xl px-6 md:px-10">
         <motion.header

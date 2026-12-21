@@ -10,7 +10,7 @@ export default function Footer() {
   const marquee = [...site.alternateMessages, ...site.alternateMessages]
 
   return (
-    <footer className="relative overflow-hidden bg-ivory pb-16 pt-10">
+    <footer className="relative overflow-clip bg-ivory pb-16 pt-10">
       {/* slow marquee of little goodbyes */}
       <div className="relative overflow-hidden border-y border-taupe/30 py-5" aria-hidden="true">
         <div className="marquee flex w-max gap-10 whitespace-nowrap">

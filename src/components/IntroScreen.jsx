@@ -33,7 +33,7 @@ export default function IntroScreen({ onEnter }) {
 
   return (
     <motion.main
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-ivory px-6 py-16"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-clip bg-ivory px-6 py-16"
       exit={{ opacity: 0, scale: 1.02, filter: 'blur(6px)' }}
       transition={{ duration: 1.1, ease }}
       aria-label="Opening"

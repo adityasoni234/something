@@ -229,7 +229,7 @@ function LetterText({ greeting, body, signOff, signature, revealed }) {
   })
   return (
     <div className="relative">
-      <motion.p {...line(0)} className="font-script text-4xl text-burgundy sm:text-5xl">
+      <motion.p {...line(0)} className="font-script text-4xl text-burgundy [overflow-wrap:anywhere] sm:text-5xl">
         {greeting}
       </motion.p>
       <div className="mt-5 space-y-4">
