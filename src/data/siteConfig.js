@@ -11,7 +11,7 @@ export const siteConfig = {
   recipient: {
     name: 'Nidhi', // [RECIPIENT_NAME]
   },
-  from: 'Monal', // [YOUR_NAMES] — who is this from?
+  from: 'Cee', // [YOUR_NAMES] — who is this from?
 
   /* ------------------------------------------------------------------ SITE */
   site: {
@@ -26,7 +26,7 @@ export const siteConfig = {
     line1: 'We’ll miss you,',
     line2: '{name}',
     subtitle: 'Some chapters end, but the memories never do.',
-    signature: 'With love — {from} & the team',
+    signature: 'With love — {from}',
     tag: 'for {name} ♡', // the little card hanging from the ribbon
     hint: 'tap the bouquet ✿',
     hintAfter: 'tap again for more petals ✿',
