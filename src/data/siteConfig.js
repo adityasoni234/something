@@ -275,6 +275,7 @@ export const siteConfig = {
   footer: {
     line: 'Made with love, memories and a little bit of nostalgia.',
     backToTop: 'Back to the first page',
+    closingLine: 'You’ll be missed, Nidhi', // the very last line of the whole site
   },
 
   /* ------------------------------------------- MUSIC */
