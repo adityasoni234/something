@@ -46,23 +46,26 @@ export const siteConfig = {
     ],
   },
 
-  /* ------------------------------------------------- 1. OPENING ENVELOPE */
-  intro: {
-    line1: 'Before you turn the page...',
-    line2: 'There is something we wanted you to remember.',
-    cta: 'Open Your Letter',
-    envelopeLabel: 'For {name}', // written on the envelope
-    // The little letter that unfolds before the website begins:
-    letter: {
-      greeting: 'Dear {name},',
-      body: [
-        'Some people arrive quietly and somehow end up everywhere — in our stories, our jokes, our favourite days.',
-        'This is a small collection of all of it. Take your time. Turn every page.',
-      ],
-      signOff: 'With love,',
-      signature: '{from}',
-      button: 'Turn the page',
-    },
+  /* ------------------------------------------------ 1. OPENING BOUQUET */
+  // The first screen: a bouquet grows and blooms, then the words appear.
+  bouquet: {
+    eyebrow: 'A bouquet, just for you',
+    line1: 'We’ll miss you,',
+    line2: '{name}',
+    subtitle: 'Some chapters end, but the memories never do.',
+    signature: 'With love — {from} & the team',
+    tag: 'for {name} ♡', // the little card hanging from the ribbon
+    button: 'Open your memories',
+    hint: 'tap the bouquet ✿',
+  },
+
+  /* ------------------------------------------------------------- QR CODE */
+  // Open  /qr  on the website (e.g. https://monal-d8048.web.app/qr) to see,
+  // print or download the QR card. Run `npm run qr` to save it as an image.
+  qr: {
+    url: 'https://monal-d8048.web.app',
+    title: 'Scan me, {name}',
+    note: 'A little something from {from}',
   },
 
   /* -------------------------------------------------------------- 2. HERO */

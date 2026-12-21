@@ -3,17 +3,19 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Until We Meet Again — an interactive digital farewell experience.",
+  "description": "Until We Meet Again \u2014 an interactive digital farewell experience.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "music": "node scripts/generate-music.mjs"
+    "music": "node scripts/generate-music.mjs",
+    "qr": "node scripts/generate-qr.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",
+    "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

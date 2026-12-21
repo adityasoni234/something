@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { siteConfig } from './data/siteConfig'
 import { MusicProvider } from './hooks/useMusic'
@@ -19,7 +19,22 @@ import ScrollProgress from './components/ScrollProgress'
 import FloatingPetals from './components/FloatingPetals'
 import SparkleCursor from './components/SparkleCursor'
 
+const QrCard = lazy(() => import('./components/QrCard'))
+const isQrPage = typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/qr'
+
 export default function App() {
+  if (isQrPage) {
+    return (
+      <Suspense fallback={null}>
+        <div className="grain-overlay print:hidden" aria-hidden="true" />
+        <QrCard />
+      </Suspense>
+    )
+  }
+  return <Experience />
+}
+
+function Experience() {
   const [entered, setEntered] = useState(false)
 
   useEffect(() => {

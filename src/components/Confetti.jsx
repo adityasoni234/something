@@ -6,7 +6,7 @@ const COLORS = ['#D9A7A7', '#EBD4D3', '#814B58', '#F5EDE3', '#d8b07a', '#B8A99A'
  * A one-shot canvas burst of confetti and soft petals.
  * Increment `fire` to trigger; `origin` is a viewport point { x, y }.
  */
-export default function Confetti({ fire, origin }) {
+export default function Confetti({ fire, origin, petalsOnly = false }) {
   const canvasRef = useRef(null)
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function Confetti({ fire, origin }) {
     const small = window.innerWidth < 640
     const count = small ? 110 : 180
     const parts = Array.from({ length: count }, (_, i) => {
-      const petal = i % 3 === 0
+      const petal = petalsOnly || i % 3 === 0
       const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.25
       const speed = (petal ? 6 : 9) + Math.random() * (small ? 7 : 10)
       return {
@@ -67,20 +67,23 @@ export default function Confetti({ fire, origin }) {
 
     let raf = 0
     const start = performance.now()
+    let last = 0
     const tick = (now) => {
+      const dt = last ? Math.min(3, Math.max(0.25, (now - last) / 16.667)) : 1
+      last = now
       const elapsed = now - start
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
       let alive = 0
       for (const p of parts) {
-        p.life += 1
-        p.vy += p.petal ? 0.06 : 0.22
-        p.vx *= p.petal ? 0.985 : 0.99
-        p.vy *= p.petal ? 0.97 : 0.99
+        p.life += dt
+        p.vy += (p.petal ? 0.06 : 0.22) * dt
+        p.vx *= Math.pow(p.petal ? 0.985 : 0.99, dt)
+        p.vy *= Math.pow(p.petal ? 0.97 : 0.99, dt)
         if (p.petal) p.vy = Math.min(p.vy, 2.2)
-        p.tilt += 0.06
-        p.x += p.vx + (p.petal ? Math.sin(p.tilt) * 0.9 : 0)
-        p.y += p.vy
-        p.rot += p.vr
+        p.tilt += 0.06 * dt
+        p.x += (p.vx + (p.petal ? Math.sin(p.tilt) * 0.9 : 0)) * dt
+        p.y += p.vy * dt
+        p.rot += p.vr * dt
         if (p.y > window.innerHeight + 40) continue
         alive += 1
         const fade = elapsed > 7000 ? Math.max(0, 1 - (elapsed - 7000) / 1500) : 1

@@ -70,15 +70,16 @@ button {
   background-size: 240px 240px;
 }
 
+/* film look for photographs */
+.film {
+  filter: sepia(0.14) saturate(0.86) contrast(0.96) brightness(1.02);
+}
+
+@layer components {
 .paper {
   background-color: var(--color-paper);
   background-image: url('/textures/paper.svg');
   background-size: 400px 400px;
-}
-
-/* film look for photographs */
-.film {
-  filter: sepia(0.14) saturate(0.86) contrast(0.96) brightness(1.02);
 }
 
 /* ----------------------------------------------------------- typography */
@@ -225,6 +226,8 @@ button {
   border-radius: 50%;
   background: var(--color-burgundy);
   border: 2px solid var(--color-ivory);
+}
+
 }
 
 /* ------------------------------------------------------- reduced motion */
