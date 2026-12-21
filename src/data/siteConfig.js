@@ -30,7 +30,7 @@ export const siteConfig = {
     name: 'Nidhi', // [RECIPIENT_NAME]
     nickname: '[NICKNAME]', // used in a few handwritten notes, e.g. "Annie"
   },
-  from: '[YOUR_NAMES]', // who is this from? e.g. "Aditya, Riya & the whole team"
+  from: 'Monal', // [YOUR_NAMES] — who is this from?
 
   /* ------------------------------------------------------------------ SITE */
   site: {
