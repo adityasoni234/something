@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { siteConfig, fill } from '../data/siteConfig'
 import { useMusic } from '../hooks/useMusic'
 import { trackEvent } from '../firebase'
@@ -13,34 +12,26 @@ const ease = [0.22, 1, 0.36, 1]
 const T = 4.4 // the words appear once the bouquet has bloomed
 
 /**
- * Opening: a bouquet grows and blooms, then "We'll miss you, Nidhi".
- * Tapping the bouquet showers petals; the button starts the music and
- * opens the rest of the website.
+ * The whole website: a bouquet grows and blooms, then "We'll miss you, Nidhi".
+ * Tapping the bouquet showers petals and (the first time) starts the music.
  */
-export default function IntroScreen({ onEnter }) {
+export default function BouquetPage() {
   const { bouquet, music } = siteConfig
-  const { play } = useMusic()
+  const { play, playing } = useMusic()
   const [burst, setBurst] = useState(0)
   const [origin, setOrigin] = useState(null)
 
   const tapBouquet = (e) => {
     setOrigin({ x: e.clientX, y: e.clientY })
     setBurst((b) => b + 1)
-  }
-
-  const enter = () => {
-    if (music.autoStartOnOpen) play({ fadeIn: 3500 })
-    trackEvent('bouquet_opened')
-    onEnter()
+    if (burst === 0) {
+      if (music.autoStartOnOpen && !playing) play({ fadeIn: 3500 })
+      trackEvent('bouquet_tapped')
+    }
   }
 
   return (
-    <motion.main
-      className="relative min-h-[100svh] overflow-clip bg-ivory"
-      exit={{ opacity: 0, filter: 'blur(6px)' }}
-      transition={{ duration: 1.1, ease }}
-      aria-label="A bouquet for you"
-    >
+    <main className="relative min-h-[100svh] overflow-clip bg-ivory" aria-label="A bouquet for you">
       <div
         className="pointer-events-none fixed inset-0"
         style={{
@@ -52,15 +43,7 @@ export default function IntroScreen({ onEnter }) {
       <Stars />
       <FloatingPetals count={12} />
 
-      <button
-        type="button"
-        onClick={onEnter}
-        className="fixed right-5 top-5 z-20 text-[0.62rem] uppercase tracking-[0.3em] text-espresso/45 transition hover:text-burgundy"
-      >
-        Skip
-      </button>
-
-      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 items-center gap-4 px-6 py-10 md:grid-cols-[1.05fr_1fr] md:gap-10 md:px-10">
+      <div className="relative z-10 mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 items-center gap-4 px-6 pb-28 pt-10 md:py-10 md:grid-cols-[1.05fr_1fr] md:gap-10 md:px-10">
         {/* the bouquet */}
         <div className="relative mx-auto w-[min(86vw,400px)] md:w-full md:max-w-[520px]">
           <Bouquet tag={fill(bouquet.tag)} onTap={tapBouquet} className="h-auto w-full drop-shadow-[0_30px_40px_rgba(73,59,55,.12)]" />
@@ -70,7 +53,7 @@ export default function IntroScreen({ onEnter }) {
             animate={{ opacity: 1 }}
             transition={{ delay: T + 2.4, duration: 1 }}
           >
-            {fill(bouquet.hint)}
+            {fill(burst ? bouquet.hintAfter : bouquet.hint)}
           </motion.p>
         </div>
 
@@ -130,16 +113,10 @@ export default function IntroScreen({ onEnter }) {
           >
             {fill(bouquet.signature)}
           </motion.p>
-
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: T + 3.8, duration: 1, ease }} className="mt-10">
-            <button type="button" className="btn-elegant" onClick={enter}>
-              {fill(bouquet.button)} <ArrowRight size={15} strokeWidth={1.5} />
-            </button>
-          </motion.div>
         </div>
       </div>
 
       <Confetti fire={burst} origin={origin} petalsOnly />
-    </motion.main>
+    </main>
   )
 }
